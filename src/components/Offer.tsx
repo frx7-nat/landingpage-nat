@@ -11,12 +11,12 @@ export default function Offer() {
 
                     {/* Left Column (Content & CTA) */}
                     <div className="text-center flex flex-col items-center">
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight">
+                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bebas font-normal tracking-wide uppercase text-white mb-8">
                             Vamos criar algo <br />
                             <span className="text-tomato-500">à sua medida?</span>
                         </h2>
 
-                        <p className="mb-8 text-sm font-semibold tracking-[0.2em] text-gunmetal-400 uppercase">
+                        <p className="mb-8 text-sm font-barlow-condensed font-bold tracking-[0.2em] text-gunmetal-400 uppercase">
                             Aguardo você para darmos o próximo passo.
                         </p>
 
@@ -24,7 +24,7 @@ export default function Offer() {
                             href="https://wa.me/558892249229"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 bg-fern-500 text-white px-8 py-5 rounded-full font-bold text-lg hover:bg-fern-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-fern-500/30 group mb-12 lg:mb-0"
+                            className="inline-flex items-center gap-3 bg-fern-500 text-white px-8 py-5 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-lg hover:bg-fern-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-fern-500/30 group mb-12 lg:mb-0"
                         >
                             <MessageCircle size={24} />
                             Iniciar conversa no WhatsApp
@@ -33,7 +33,7 @@ export default function Offer() {
                         {/* Quote Box */}
                         <div className="bg-gunmetal-900/80 mt-20 backdrop-blur-sm border border-gunmetal-700 rounded-3xl p-8 md:p-10 shadow-xl relative">
                             <div className="absolute -top-4 -left-4 text-6xl text-tomato-500/20">"</div>
-                            <p className="text-lg md:text-xl text-platinum-100 italic leading-relaxed font-light relative z-10 text-center text-balance mx-auto">
+                            <p className="text-lg md:text-xl text-platinum-100 italic leading-relaxed font-barlow font-normal relative z-10 text-center text-balance mx-auto">
                                 Não acredito em fórmulas prontas. Meu objetivo é entender o que a sua marca precisa hoje para desenvolver um material único. Seja para um café presencial ou uma chamada rápida, estou à disposição.
                             </p>
                             <div className="absolute -bottom-8 -right-4 text-6xl text-tomato-500/20">"</div>

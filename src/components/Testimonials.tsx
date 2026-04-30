@@ -48,8 +48,8 @@ export default function Testimonials() {
         <section className="py-24 bg-soft-linen-50 overflow-hidden relative" id="avaliacoes">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <div className="text-center mb-16">
-                    <h2 className="text-sm font-semibold text-tomato-600 tracking-wider uppercase mb-3">Avaliações reais no Google</h2>
-                    <h3 className="text-3xl md:text-4xl font-bold text-gunmetal-900">A voz de quem confia</h3>
+                    <h2 className="text-sm font-barlow-condensed font-bold text-tomato-600 tracking-wider uppercase mb-3">Avaliações reais no Google</h2>
+                    <h3 className="text-4xl md:text-5xl font-bebas font-normal tracking-wide uppercase text-gunmetal-900">A voz de quem confia</h3>
                 </div>
 
                 {/* Auto-scrolling carousel setup for reviews - simplified grid for now */}
@@ -68,12 +68,12 @@ export default function Testimonials() {
                                     <Star key={i} size={18} fill="#f06542" className="text-tomato-400" />
                                 ))}
                             </div>
-                            <p className="text-gunmetal-700 italic font-light mb-8 leading-relaxed flex-grow">
+                            <p className="text-gunmetal-700 italic font-barlow font-normal mb-8 leading-relaxed flex-grow">
                                 "{test.quote}"
                             </p>
                             <div className="border-t border-platinum-100 pt-6 mt-auto">
-                                <p className="font-bold text-gunmetal-900">{test.name}</p>
-                                <p className="text-sm text-gunmetal-500">{test.role}</p>
+                                <p className="font-barlow-condensed font-bold uppercase tracking-wider text-gunmetal-900">{test.name}</p>
+                                <p className="text-sm font-barlow font-normal text-gunmetal-500 mt-1">{test.role}</p>
                             </div>
                         </div>
                     ))}

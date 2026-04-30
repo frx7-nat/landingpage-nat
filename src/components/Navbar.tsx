@@ -46,10 +46,10 @@ export default function Navbar() {
                     className={`cursor-pointer transition-colors flex flex-col z-50 ${scrolled || isMobileMenuOpen ? 'text-white' : 'text-soft-linen-50 drop-shadow-md'
                         }`}
                 >
-                    <span className="font-bold text-xl tracking-tight leading-none">
-                        Natalier <span className="text-tomato-500 font-extrabold">Júnior</span>
+                    <span className="font-bebas font-normal tracking-wide text-2xl leading-none uppercase">
+                        Natalier <span className="text-tomato-500">Júnior</span>
                     </span>
-                    <span className={`text-[0.65rem] font-medium tracking-[0.2em] uppercase mt-1 ${scrolled || isMobileMenuOpen ? 'text-platinum-300' : 'text-soft-linen-200'}`}>
+                    <span className={`text-[0.65rem] font-barlow-condensed font-bold tracking-[0.2em] uppercase mt-1 ${scrolled || isMobileMenuOpen ? 'text-platinum-300' : 'text-soft-linen-200'}`}>
                         Audiovisual Estratégico
                     </span>
                 </div>
@@ -60,7 +60,7 @@ export default function Navbar() {
                         <button
                             key={item.id}
                             onClick={() => scrollToSection(item.id)}
-                            className={`px-3 lg:px-4 py-2 rounded-full font-medium text-sm transition-all ${scrolled
+                            className={`px-3 lg:px-4 py-2 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-sm transition-all ${scrolled
                                 ? 'text-platinum-200 hover:text-white hover:bg-gunmetal-800'
                                 : 'text-platinum-100/90 hover:text-white hover:bg-gunmetal-950/30'
                                 }`}
@@ -71,7 +71,7 @@ export default function Navbar() {
 
                     <button
                         onClick={() => scrollToSection('offer')}
-                        className="ml-1 sm:ml-2 px-5 py-2.5 rounded-full font-medium text-sm transition-all bg-tomato-500 text-white hover:bg-tomato-600 hover:scale-105 active:scale-95 shadow-md shadow-tomato-500/20"
+                        className="ml-1 sm:ml-2 px-5 py-2.5 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-sm transition-all bg-tomato-500 text-white hover:bg-tomato-600 hover:scale-105 active:scale-95 shadow-md shadow-tomato-500/20"
                     >
                         Contato
                     </button>
@@ -95,14 +95,14 @@ export default function Navbar() {
                             <button
                                 key={item.id}
                                 onClick={() => scrollToSection(item.id)}
-                                className="text-left px-4 py-3 rounded-xl font-medium text-base text-platinum-100 hover:text-white hover:bg-gunmetal-800/80 transition-all"
+                                className="text-left px-4 py-3 rounded-xl font-barlow-condensed font-bold uppercase tracking-widest text-base text-platinum-100 hover:text-white hover:bg-gunmetal-800/80 transition-all"
                             >
                                 {item.label}
                             </button>
                         ))}
                         <button
                             onClick={() => scrollToSection('offer')}
-                            className="mt-2 text-center px-4 py-3.5 rounded-xl font-bold text-base bg-tomato-500/10 text-tomato-500 hover:bg-tomato-500 hover:text-white transition-all border border-tomato-500/20 shadow-lg shadow-tomato-500/5"
+                            className="mt-2 text-center px-4 py-3.5 rounded-xl font-barlow-condensed font-bold uppercase tracking-widest text-base bg-tomato-500/10 text-tomato-500 hover:bg-tomato-500 hover:text-white transition-all border border-tomato-500/20 shadow-lg shadow-tomato-500/5"
                         >
                             Contato
                         </button>

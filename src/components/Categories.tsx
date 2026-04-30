@@ -95,10 +95,10 @@ export default function Categories() {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="text-center mb-20">
-                    <h2 className="text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase mb-4" style={{ color: 'var(--color-vibrant-orange)' }}>
+                    <h2 className="text-xs sm:text-sm font-barlow-condensed font-bold tracking-[0.3em] uppercase mb-4" style={{ color: 'var(--color-vibrant-orange)' }}>
                         O que eu faço
                     </h2>
-                    <h3 className="text-3xl md:text-5xl font-black tracking-tighter text-white">
+                    <h3 className="text-3xl md:text-5xl font-bebas font-normal tracking-wide uppercase text-white">
                         Categorias de Atuação
                     </h3>
                 </div>
@@ -110,18 +110,18 @@ export default function Categories() {
                             ref={(el) => { cardsRef.current[index] = el; }}
                             onMouseEnter={() => handleMouseEnter(index)}
                             onMouseLeave={() => handleMouseLeave(index)}
-                            className="p-8 lg:p-10 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md relative flex flex-col will-change-transform opacity-0 cursor-pointer"
+                            className="p-8 lg:p-10 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md relative flex flex-col will-change-transform opacity-0"
                         >
                             <div className="relative z-10 flex-grow flex flex-col">
                                 <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-8 ${cat.iconBg} ${cat.iconColor} transition-colors duration-500`}>
                                     <cat.icon size={24} strokeWidth={1.5} />
                                 </div>
 
-                                <h4 className="text-2xl font-bold text-white mb-4 tracking-tight">
+                                <h4 className="text-2xl font-barlow-condensed font-bold uppercase tracking-wider text-white mb-4">
                                     {cat.title}
                                 </h4>
 
-                                <p className="leading-relaxed text-platinum-300 font-light">
+                                <p className="leading-relaxed text-platinum-300 font-barlow font-normal">
                                     {cat.description}
                                 </p>
                             </div>

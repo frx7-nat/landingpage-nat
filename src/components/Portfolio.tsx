@@ -37,10 +37,10 @@ export default function Portfolio() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div>
-                        <h2 className="text-sm font-semibold text-tomato-500 tracking-wider uppercase mb-3">Portfólio</h2>
-                        <h3 className="text-3xl md:text-5xl font-bold">Projetos Recentes</h3>
+                        <h2 className="text-sm font-barlow-condensed font-bold text-tomato-500 tracking-widest uppercase mb-3">Portfólio</h2>
+                        <h3 className="text-4xl md:text-6xl font-bebas font-normal tracking-wide uppercase">Projetos Recentes</h3>
                     </div>
-                    <p className="text-platinum-300 font-light max-w-sm">
+                    <p className="text-platinum-300 font-barlow font-normal max-w-sm">
                         Explore alguns dos trabalhos que ganharam forma através das nossas lentes.
                     </p>
                 </div>
@@ -53,7 +53,7 @@ export default function Portfolio() {
                     {projects.map((project, idx) => (
                         <div
                             key={idx}
-                            className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gunmetal-900 cursor-pointer flex-none w-[85vw] md:w-auto snap-center"
+                            className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gunmetal-900 flex-none w-[85vw] md:w-auto snap-center"
                         >
                             <img
                                 src={project.image}
@@ -63,10 +63,10 @@ export default function Portfolio() {
                             <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-950 via-gunmetal-900/40 to-transparent opacity-90 transition-opacity duration-300" />
 
                             <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                <span className="text-tomato-400 text-sm font-medium tracking-wider mb-2 block">
+                                <span className="text-tomato-400 text-sm font-barlow-condensed font-bold tracking-widest uppercase mb-2 block">
                                     {project.category}
                                 </span>
-                                <h4 className="text-xl md:text-2xl font-bold text-white drop-shadow-md">
+                                <h4 className="text-xl md:text-2xl font-barlow-condensed font-bold uppercase tracking-widest text-white drop-shadow-md">
                                     {project.title}
                                 </h4>
                             </div>

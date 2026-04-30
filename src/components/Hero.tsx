@@ -15,17 +15,17 @@ export default function Hero() {
             </div>
 
             <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-20">
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-soft-linen-50 mb-6 drop-shadow-sm animate-fade-in-up">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bebas font-normal uppercase tracking-[0.02em] text-soft-linen-50 mb-6 drop-shadow-sm animate-fade-in-up">
                     Dar vida às <span className="text-tomato-500 bg-clip-text">suas ideias.</span>
                 </h1>
-                <p className="mt-4 text-lg sm:text-xl text-soft-linen-200 max-w-3xl mx-auto font-light leading-relaxed animate-fade-in-up animation-delay-150">
+                <p className="mt-4 text-lg sm:text-xl text-soft-linen-200 max-w-3xl mx-auto font-barlow font-normal leading-relaxed animate-fade-in-up animation-delay-150">
                     Planos no papel são apenas o início da jornada.
                     Construí-los com voz e personalidade é a garantia de que a trajetória será valiosa.  </p>
 
                 <div className="mt-12 flex gap-4 animate-fade-in-up animation-delay-300">
                     <button
                         onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                        className="group flex items-center gap-2 bg-tomato-500 text-white px-8 py-4 rounded-full font-medium hover:bg-tomato-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-tomato-500/30 cursor-pointer"
+                        className="group flex items-center gap-2 bg-tomato-500 text-white px-8 py-4 rounded-full font-barlow-condensed font-bold uppercase tracking-widest hover:bg-tomato-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-tomato-500/30 cursor-pointer"
                     >
                         Conhecer o trabalho
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

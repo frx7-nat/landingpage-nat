@@ -9,11 +9,11 @@ export default function ValueProp() {
                 <div className="mb-6 flex justify-center">
                     <div className="w-12 h-1 bg-tomato-500 rounded-full"></div>
                 </div>
-                <h2 className="text-3xl md:text-5xl font-medium text-gunmetal-900 leading-tight mb-8 tracking-tight">
+                <h2 className="text-3xl md:text-5xl font-bebas font-normal uppercase tracking-wide text-gunmetal-900 leading-tight mb-8">
                     "Crio materiais institucionais, documentais e pessoais que vão te ajudar a olhar para o seu projeto sob outro ponto de vista."
                 </h2>
-                <p className="text-lg md:text-xl text-gunmetal-600 font-light max-w-2xl mx-auto border-t border-platinum-200 pt-8 inline-block">
-                    Baseado em <span className="font-semibold text-gunmetal-900 border-b-2 border-tomato-200">Sobral e Fortaleza</span>, atuo para <br className="hidden sm:block" /> entregarmos uma imagem à altura do seu profissionalismo.
+                <p className="text-lg md:text-xl text-gunmetal-600 font-barlow font-normal max-w-2xl mx-auto border-t border-platinum-200 pt-8 inline-block">
+                    Baseado em <span className="font-medium text-gunmetal-900 border-b-2 border-tomato-200">Sobral e Fortaleza</span>, atuo para <br className="hidden sm:block" /> entregarmos uma imagem à altura do seu profissionalismo.
                 </p>
             </div>
         </section>

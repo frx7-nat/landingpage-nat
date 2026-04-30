@@ -18,12 +18,12 @@ export default function About() {
                     </div>
 
                     <div className="text-center lg:text-left mt-2 md:mt-0 flex-1 max-w-2xl">
-                        <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-gunmetal-900 mb-3 md:mb-8 leading-tight">
+                        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bebas font-normal uppercase tracking-wide text-gunmetal-900 mb-4 md:mb-8 leading-none">
                             Muito prazer, <br className="hidden lg:block" />
                             <span className="text-tomato-500">sou o Natalier Júnior.</span>
                         </h2>
 
-                        <div className="space-y-3 md:space-y-6 text-[0.9rem] sm:text-base md:text-lg text-gunmetal-600 font-light leading-snug md:leading-relaxed text-justify lg:text-left">
+                        <div className="space-y-3 md:space-y-6 text-[0.9rem] sm:text-base md:text-lg text-gunmetal-600 font-barlow font-normal leading-relaxed text-justify lg:text-left">
                             <p>
                                 Minha jornada com a imagem começou há 6 anos, quando a curiosidade esbarrou em uma câmera e transformou minha forma de enxergar o mundo.
                             </p>
