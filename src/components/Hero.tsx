@@ -1,6 +1,39 @@
+import { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
+const FULL_TEXT = 'Dar vida às suas ideias.';
+const SPLIT_INDEX = 'Dar vida às '.length;
 
 export default function Hero() {
+    const [displayed, setDisplayed] = useState('');
+    const [done, setDone] = useState(false);
+    const subtitleRef = useRef<HTMLParagraphElement>(null);
+    const ctaRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        let i = 0;
+        const interval = setInterval(() => {
+            setDisplayed(FULL_TEXT.slice(0, i + 1));
+            i++;
+            if (i >= FULL_TEXT.length) {
+                clearInterval(interval);
+                setDone(true);
+            }
+        }, 55);
+        return () => clearInterval(interval);
+    }, []);
+
+    useGSAP(() => {
+        if (!done) return;
+        const el = [subtitleRef.current, ctaRef.current].filter(Boolean);
+        gsap.fromTo(el,
+            { opacity: 0, scale: 0.9 },
+            { opacity: 1, scale: 1, duration: 1, stagger: 0.2, ease: 'power2.out' }
+        );
+    }, [done]);
+
     return (
         <div className="relative h-screen w-full overflow-hidden bg-gunmetal-900">
             {/* Video Background Placeholder */}
@@ -15,19 +48,40 @@ export default function Hero() {
             </div>
 
             <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-20">
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bebas font-normal uppercase tracking-[0.02em] text-soft-linen-50 mb-6 drop-shadow-sm animate-fade-in-up">
-                    Dar vida às <span className="text-tomato-500 bg-clip-text">suas ideias.</span>
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bebas font-normal uppercase tracking-[0.02em] text-soft-linen-50 mb-6 drop-shadow-sm">
+                    {displayed.split('').map((ch, i) => (
+                        i < SPLIT_INDEX ? (
+                            <span
+                                key={i}
+                                className="animate-char-fade-in"
+                                style={{ animationDelay: '0ms', opacity: 0 }}
+                            >
+                                {ch}
+                            </span>
+                        ) : (
+                            <span
+                                key={i}
+                                className="text-tomato-500 animate-char-fade-in"
+                                style={{ animationDelay: '0ms', opacity: 0 }}
+                            >
+                                {ch}
+                            </span>
+                        )
+                    ))}
+                    <span className={`transition-opacity duration-200 ${done ? 'opacity-0' : 'animate-pulse'}`}>|</span>
                 </h1>
-                <p className="mt-4 text-lg sm:text-xl text-soft-linen-200 max-w-3xl mx-auto font-barlow font-normal leading-relaxed animate-fade-in-up animation-delay-150">
-                    Planos no papel são apenas o início da jornada.
-                    Construí-los com voz e personalidade é a garantia de que a trajetória será valiosa.  </p>
+                <p ref={subtitleRef} className="mt-4 text-lg sm:text-xl text-soft-linen-200 max-w-3xl mx-auto font-barlow font-normal leading-relaxed" style={{ opacity: 0 }}>
+                    Planos no papel são apenas o início da jornada.<br />
+                    Construí-los com voz e personalidade<br />
+                    é a garantia de que a trajetória será valiosa.
+                </p>
 
-                <div className="mt-12 flex gap-4 animate-fade-in-up animation-delay-300">
+                <div ref={ctaRef} className="mt-12 flex gap-4" style={{ opacity: 0 }}>
                     <button
                         onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                        className="group flex items-center gap-2 bg-tomato-500 text-white px-8 py-4 rounded-full font-barlow-condensed font-bold uppercase tracking-widest hover:bg-tomato-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-tomato-500/30 cursor-pointer"
+                        className="group flex items-center gap-2 bg-tomato-500 text-white px-8 py-4 rounded-full font-barlow-condensed font-bold uppercase tracking-widest hover:bg-tomato-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-tomato-500/30 cursor-pointer animate-glow-pulse"
                     >
-                        Conhecer o trabalho
+                        conheça meu trabalho
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </button>
                 </div>
