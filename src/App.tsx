@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import GalleryShowcase from './components/GalleryShowcase';
 import ValueProp from './components/ValueProp';
 import Categories from './components/Categories';
 import Portfolio from './components/Portfolio';
@@ -16,6 +17,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <GalleryShowcase />
         <ValueProp />
         <Categories />
         <Portfolio />

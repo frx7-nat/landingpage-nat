@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria — Portfólio de Fotografia</title>
+<meta name="description" content="Galeria de fotografia: Eventos, Marketing, Cerimônias, Esportes e Reels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — design system (preto absoluto + branco + ouro)
+   Interface compacta: escala tipográfica e espaçamentos reduzidos
+   ============================================================ */
+:root{
+  --preto:#000000;
+  --carvao:#202020;
+  --ferro:#181818;
+  --branco:#FFFFFF;
+  --fumaca:#F5F5F5;
+  --cinza:#7D7D7D;
+  --aco:#969696;
+  --ouro:#FFC000;
+  --overlay:rgba(0,0,0,.72);
+  --display:'Archivo',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ui:'Inter','Helvetica Neue',Arial,sans-serif;
+  --t-rapida:.35s cubic-bezier(.4,0,.2,1);
+  --t-suave:.65s cubic-bezier(.22,1,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--preto);
+  color:var(--branco);
+  font-family:var(--ui);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+.topo{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px 32px;
+  pointer-events:none;
+}
+.topo h1{
+  font-family:var(--display);
+  font-variation-settings:'wdth' 120;
+  font-weight:500;
+  font-size:11px;
+  letter-spacing:.5em;
+  text-indent:.5em;
+  text-transform:uppercase;
+  color:var(--branco);
+}
+.topo h1::after{
+  content:'';display:inline-block;
+  width:5px;height:5px;background:var(--ouro);
+  margin-left:10px;vertical-align:middle;
+}
+
+/* ============================================================
+   VITRINE — 5 painéis iguais, títulos horizontais no topo
+   ============================================================ */
+.vitrine{
+  position:fixed;inset:0;
+  display:flex;
+}
+.painel{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  overflow:hidden;
+  border-right:1px solid var(--carvao);
+  transition:flex var(--t-suave);
+  cursor:pointer;
+  outline:none;
+}
+.painel:last-child{border-right:none}
+.painel img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;
+  filter:grayscale(.4) brightness(.5);
+  transform:scale(1.02);
+  transition:filter var(--t-suave),transform var(--t-suave);
+}
+.painel::after{ /* gradiente superior p/ legibilidade dos títulos no topo */
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 32%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.45) 100%);
+  pointer-events:none;
+}
+
+/* título horizontal, alinhado à borda superior */
+.cab{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  padding:44px 18px 0;
+  pointer-events:none;
+}
+.cab h2{
+  font-family:var(--display);
+  font-variation-settings:'wdth' 118;
+  font-weight:600;
+  font-size:clamp(13px,1.25vw,19px);
+  letter-spacing:.14em;
+  line-height:1;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cab .meta{
+  display:flex;align-items:center;gap:10px;
+  margin-top:8px;
+  font-size:8px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--aco);
+  opacity:0;
+  transform:translateY(-6px);
+  transition:opacity var(--t-rapida),transform var(--t-rapida);
+}
+.cab .meta .qtd{color:var(--ouro)}
+.cab .meta .abrir{
+  color:var(--branco);
+  border-bottom:1px solid rgba(255,255,255,.5);
+  padding-bottom:2px;
+}
+
+/* estados hover / foco por teclado */
+@media (hover:hover) and (min-width:769px){
+  .painel:hover,.painel:focus-visible{flex:2 1 0}
+  .painel:hover img,.painel:focus-visible img{
+    filter:grayscale(0) brightness(.82);
+    transform:scale(1.06);
+  }
+  .painel:hover .cab .meta,.painel:focus-visible .cab .meta{
+    opacity:1;transform:translateY(0);
+  }
+}
+
+/* ---- painel REELS: contexto de vídeo (movimento sutil) ---- */
+@keyframes kenburns{
+  0%  {transform:scale(1.06) translate(0,0)}
+  50% {transform:scale(1.14) translate(-1.6%,1.2%)}
+  100%{transform:scale(1.06) translate(0,0)}
+}
+@keyframes pulso{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%    {transform:scale(1.12);opacity:1}
+}
+.painel.reels img{
+  animation:kenburns 16s ease-in-out infinite;
+}
+.painel.reels:hover img,.painel.reels:focus-visible img{
+  filter:grayscale(0) brightness(.82); /* mantém a animação; só revela cor */
+}
+.play{
+  position:absolute;left:50%;top:50%;z-index:2;
+  transform:translate(-50%,-50%);
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  background:rgba(0,0,0,.35);
+  animation:pulso 2.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.play svg{width:15px;height:15px;fill:var(--branco);margin-left:3px}
+
+/* ============================================================
+   RODAPÉ — contato discreto
+   ============================================================ */
+.rodape{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;justify-content:center;
+  padding:12px;
+  pointer-events:none;
+}
+.rodape a{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:9px;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--cinza);text-decoration:none;
+  transition:color var(--t-rapida);
+}
+.rodape a svg{width:11px;height:11px;fill:currentColor}
+.rodape a:hover{color:var(--branco)}
+
+/* ============================================================
+   GALERIA — overlay fullscreen estilo catálogo de streaming
+   ============================================================ */
+.galeria{
+  position:fixed;inset:0;z-index:40;
+  background:var(--overlay);
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--t-rapida),visibility var(--t-rapida);
+}
+.galeria.aberta{opacity:1;visibility:visible}
+
+.g-topo{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 32px;
+  flex:0 0 auto;
+}
+.g-voltar{
+  display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;
+  border:1px solid rgba(255,255,255,.5);
+  transition:background var(--t-rapida),border-color var(--t-rapida);
+}
+.g-voltar:hover{background:var(--carvao);border-color:var(--branco)}
+.g-voltar svg{width:15px;height:15px;stroke:var(--branco);stroke-width:2;fill:none}
+.g-titulo{
+  font-family:var(--display);
+  font-variation-settings:'wdth' 120;
+  font-weight:600;
+  font-size:clamp(17px,1.8vw,24px);
+  text-transform:uppercase;line-height:1;
+}
+.g-qtd{
+  margin-left:auto;
+  font-size:9px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ouro);
+}
+
+/* pista do carrossel */
+.g-palco{position:relative;flex:1 1 auto;overflow:hidden}
+.pista{
+  position:absolute;top:50%;left:0;
+  display:flex;align-items:center;gap:20px;
+  transform:translate(0,-50%);
+  transition:transform var(--t-suave);
+  will-change:transform;
+}
+.cartao{
+  position:relative;flex:0 0 auto;
+  overflow:hidden;
+  background:var(--ferro);
+  border:2px solid transparent;
+  width:var(--w-lado);height:var(--h-lado);
+  opacity:.45;
+  filter:brightness(.65);
+  cursor:pointer;
+  transition:width var(--t-suave),height var(--t-suave),
+             opacity var(--t-suave),filter var(--t-suave),
+             border-color var(--t-rapida);
+}
+.cartao img{width:100%;height:100%;object-fit:cover}
+.cartao .num{
+  position:absolute;top:10px;left:14px;
+  font-family:var(--display);
+  font-variation-settings:'wdth' 118;
+  font-weight:700;
+  font-size:clamp(26px,3vw,42px);
+  line-height:1;
+  color:var(--branco);
+  text-shadow:0 2px 16px rgba(0,0,0,.8);
+}
+.cartao .selos{
+  position:absolute;left:14px;bottom:12px;
+  display:flex;gap:6px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity var(--t-rapida),transform var(--t-rapida);
+}
+.selo{
+  padding:5px 8px;
+  background:rgba(32,32,32,.9);
+  font-size:8px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--fumaca);
+}
+.selo.dourado{background:var(--ouro);color:var(--preto)}
+.cartao .legenda{
+  position:absolute;left:14px;right:14px;bottom:42px;
+  font-family:var(--display);
+  font-variation-settings:'wdth' 112;
+  font-weight:600;
+  font-size:clamp(12px,1.2vw,18px);
+  text-transform:uppercase;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+  opacity:0;transform:translateY(8px);
+  transition:opacity var(--t-rapida) .1s,transform var(--t-rapida) .1s;
+}
+.cartao.ativo{
+  width:var(--w-ativo);height:var(--h-ativo);
+  opacity:1;filter:brightness(1);
+  border-color:var(--branco);
+}
+.cartao.ativo .selos,.cartao.ativo .legenda{opacity:1;transform:translateY(0)}
+
+/* cartão de reel: play central no cartão ativo */
+.cartao .r-play{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  background:rgba(0,0,0,.4);
+  opacity:0;
+  transition:opacity var(--t-rapida);
+  pointer-events:none;
+}
+.cartao .r-play svg{width:14px;height:14px;fill:var(--branco);margin-left:3px}
+.cartao.ativo .r-play{opacity:1;animation:pulso 2.6s ease-in-out infinite}
+
+/* setas */
+.g-seta{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.5);
+  background:rgba(0,0,0,.35);
+  transition:background var(--t-rapida),border-color var(--t-rapida),opacity var(--t-rapida);
+}
+.g-seta:hover{background:var(--carvao);border-color:var(--branco)}
+.g-seta svg{width:16px;height:16px;stroke:var(--branco);stroke-width:2;fill:none}
+.g-seta.prev{left:22px}
+.g-seta.next{right:22px}
+.g-seta[disabled]{opacity:.2;pointer-events:none}
+
+/* barra de progresso */
+.g-progresso{
+  flex:0 0 auto;
+  height:2px;margin:18px 32px 22px;
+  background:var(--carvao);
+  position:relative;
+}
+.g-progresso .fio{
+  position:absolute;left:0;top:0;bottom:0;
+  background:var(--branco);
+  transition:width var(--t-suave);
+}
+
+/* ============================================================
+   LIGHTBOX — foto em tela cheia
+   ============================================================ */
+.lightbox{
+  position:fixed;inset:0;z-index:60;
+  background:var(--preto);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--t-rapida),visibility var(--t-rapida);
+  cursor:zoom-out;
+}
+.lightbox.aberta{opacity:1;visibility:visible}
+.lightbox img{max-width:100vw;max-height:100vh;object-fit:contain}
+.lb-fechar{
+  position:absolute;top:20px;right:26px;
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.5);
+}
+.lb-fechar svg{width:13px;height:13px;stroke:var(--branco);stroke-width:2;fill:none}
+.lb-rotulo{
+  position:absolute;left:26px;bottom:20px;
+  font-size:9px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cinza);
+}
+
+/* ============================================================
+   PLAYER — reel tocando dentro do site (sem redirecionar)
+   ============================================================ */
+.player{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(0,0,0,.94);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--t-rapida),visibility var(--t-rapida);
+}
+.player.aberta{opacity:1;visibility:visible}
+.pl-caixa{display:flex;flex-direction:column;gap:12px}
+.pl-video{
+  /* 9:16 nativo do reel: largura limitada pela tela E pela altura disponível */
+  width:min(94vw, calc(84vh * 9 / 16));
+  aspect-ratio:9/16;
+  position:relative;
+  background:var(--preto);
+  border:1px solid var(--carvao);
+}
+.pl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl-rodape{
+  display:flex;align-items:center;gap:14px;
+  font-size:9px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.pl-titulo{color:var(--fumaca);flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-yt{
+  color:var(--ouro);text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid rgba(255,192,0,.4);
+  padding-bottom:2px;
+  transition:color var(--t-rapida),border-color var(--t-rapida);
+}
+.pl-yt:hover{color:var(--branco);border-color:var(--branco)}
+.pl-fechar{
+  position:absolute;top:20px;right:26px;
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.5);
+  transition:background var(--t-rapida),border-color var(--t-rapida);
+}
+.pl-fechar:hover{background:var(--carvao);border-color:var(--branco)}
+.pl-fechar svg{width:13px;height:13px;stroke:var(--branco);stroke-width:2;fill:none}
+
+/* ============================================================
+   MOBILE — vitrine empilhada + carrossel por toque
+   ============================================================ */
+@media (max-width:768px){
+  .topo{padding:12px}
+  .topo h1{font-size:10px}
+  .vitrine{flex-direction:column}
+  .painel{border-right:none;border-bottom:1px solid var(--carvao)}
+  .painel:last-child{border-bottom:none}
+  .painel img{filter:grayscale(.2) brightness(.6)}
+  .cab{padding:12px 16px 0}
+  .painel:first-child .cab{padding-top:36px}
+  .cab h2{font-size:clamp(17px,4.6vw,22px)}
+  .cab .meta{opacity:1;transform:none;margin-top:6px;font-size:8px}
+  .cab .meta .abrir{display:none}
+  .play{width:34px;height:34px}
+  .play svg{width:11px;height:11px}
+  .g-topo{padding:14px 14px;gap:12px}
+  .g-seta{display:none}
+  .g-progresso{margin:14px 14px 18px}
+  .rodape{padding:8px}
+  .rodape a{font-size:8px}
+  .pl-video{width:min(96vw, calc(78vh * 9 / 16))}
+  .pl-fechar{top:12px;right:12px}
+  .pl-rodape{font-size:8px;gap:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    transition-duration:.01ms !important;
+    animation:none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="topo"><h1>Galeria</h1></header>
+
+<main class="vitrine" id="vitrine" aria-label="Seções da galeria"></main>
+
+<footer class="rodape">
+  <a href="https://wa.me/5588992249229" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.7.9-.5 1.2.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    WhatsApp · +55 88 99224-9229
+  </a>
+</footer>
+
+<!-- Galeria (estado 2) -->
+<section class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Galeria">
+  <div class="g-topo">
+    <button class="g-voltar" id="gVoltar" aria-label="Voltar à galeria">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h2 class="g-titulo" id="gTitulo"></h2>
+    <span class="g-qtd" id="gQtd"></span>
+  </div>
+  <div class="g-palco" id="gPalco">
+    <button class="g-seta prev" id="gPrev" aria-label="Item anterior">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="pista" id="gPista"></div>
+    <button class="g-seta next" id="gNext" aria-label="Próximo item">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="g-progresso"><div class="fio" id="gFio"></div></div>
+</section>
+
+<!-- Lightbox (foto em tela cheia) -->
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-fechar" aria-label="Fechar">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <span class="lb-rotulo" id="lbRotulo"></span>
+</div>
+
+<!-- Player do reel (toca aqui dentro, sem sair do site) -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo">
+  <div class="pl-caixa" id="plCaixa">
+    <div class="pl-video">
+      <iframe id="plFrame" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="pl-rodape">
+      <span class="pl-titulo" id="plTitulo"></span>
+      <a class="pl-yt" id="plLink" href="#" target="_blank" rel="noopener">Ver no YouTube</a>
+    </div>
+  </div>
+  <button class="pl-fechar" id="plFechar" aria-label="Fechar vídeo">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script>
+/* ============================================================
+   DADOS — edite aqui para trocar fotos, títulos e metadados.
+   Categorias de FOTOS: src, titulo, ano, local
+   titulo/ano/local estão vazios: preencha o que souber e o
+   resto some sozinho (campo vazio não vira selo nem legenda).
+   O comentário ao lado de cada linha é o nome do arquivo
+   original, para você identificar a foto.
+   Categoria REELS: tipo:'reels' — cada item tem url (link do
+   reel no Instagram ou YouTube), thumb (imagem de capa),
+   titulo e plataforma. Clique no cartão em foco abre o link.
+   A 1ª imagem de cada seção é a capa do painel na vitrine.
+   ============================================================ */
+const DADOS = [
+  {
+    id:'eventos', nome:'Eventos',
+    fotos:[
+      {src:'fotos/eventos/eventos-01.jpg', titulo:'', ano:'', local:''},  /* 0Z5A7598 */
+      {src:'fotos/eventos/eventos-02.jpg', titulo:'', ano:'', local:''},  /* 0Z5A7613 */
+      {src:'fotos/eventos/eventos-03.jpg', titulo:'', ano:'', local:''},  /* DSCF9448 */
+      {src:'fotos/eventos/eventos-04.jpg', titulo:'', ano:'', local:''},  /* DSCF9467 */
+      {src:'fotos/eventos/eventos-05.jpg', titulo:'', ano:'', local:''},  /* IMG_0247 */
+      {src:'fotos/eventos/eventos-06.jpg', titulo:'', ano:'', local:''},  /* IMG_9662 */
+      {src:'fotos/eventos/eventos-07.jpg', titulo:'', ano:'', local:''}   /* NAT_9144 */
+    ]
+  },
+  {
+    id:'marketing', nome:'Marketing',
+    fotos:[
+      {src:'fotos/marketing/marketing-01.jpg', titulo:'', ano:'', local:''},  /* 0Z5A0083 */
+      {src:'fotos/marketing/marketing-02.jpg', titulo:'', ano:'', local:''},  /* 0Z5A0101 */
+      {src:'fotos/marketing/marketing-03.jpg', titulo:'', ano:'', local:''},  /* 0Z5A0275 */
+      {src:'fotos/marketing/marketing-04.jpg', titulo:'', ano:'', local:''},  /* 0Z5A9375 */
+      {src:'fotos/marketing/marketing-05.jpg', titulo:'', ano:'', local:''},  /* 0Z5A9455 */
+      {src:'fotos/marketing/marketing-06.jpg', titulo:'', ano:'', local:''},  /* 0Z5A9503 */
+      {src:'fotos/marketing/marketing-07.jpg', titulo:'', ano:'', local:''},  /* 0Z5A9950 */
+      {src:'fotos/marketing/marketing-08.jpg', titulo:'', ano:'', local:''},  /* NAT_4598 */
+      {src:'fotos/marketing/marketing-09.jpg', titulo:'', ano:'', local:''},  /* NAT_4702 */
+      {src:'fotos/marketing/marketing-10.jpg', titulo:'', ano:'', local:''},  /* WhatsApp 09.32.07 */
+      {src:'fotos/marketing/marketing-11.jpg', titulo:'', ano:'', local:''}   /* WhatsApp 09.32.08 */
+    ]
+  },
+  {
+    id:'cerimonias', nome:'Cerimônias',
+    fotos:[
+      {src:'fotos/cerimonias/cerimonias-01.jpg', titulo:'', ano:'', local:''},  /* 0Z5A0489 */
+      {src:'fotos/cerimonias/cerimonias-02.jpg', titulo:'', ano:'', local:''},  /* 0Z5A0506 */
+      {src:'fotos/cerimonias/cerimonias-03.jpg', titulo:'', ano:'', local:''},  /* 0Z5A3613 */
+      {src:'fotos/cerimonias/cerimonias-04.jpg', titulo:'', ano:'', local:''},  /* 0Z5A5371 */
+      {src:'fotos/cerimonias/cerimonias-05.jpg', titulo:'', ano:'', local:''},  /* 0Z5A5394 */
+      {src:'fotos/cerimonias/cerimonias-06.jpg', titulo:'', ano:'', local:''},  /* 0Z5A5450 */
+      {src:'fotos/cerimonias/cerimonias-07.jpg', titulo:'', ano:'', local:''},  /* IMG_0076 */
+      {src:'fotos/cerimonias/cerimonias-08.jpg', titulo:'', ano:'', local:''},  /* IMG_3193 */
+      {src:'fotos/cerimonias/cerimonias-09.jpg', titulo:'', ano:'', local:''},  /* IMG_3396 */
+      {src:'fotos/cerimonias/cerimonias-10.jpg', titulo:'', ano:'', local:''}   /* IMG_3428 */
+    ]
+  },
+  {
+    id:'esportes', nome:'Esportes',
+    fotos:[
+      {src:'fotos/esportes/esportes-01.jpg', titulo:'', ano:'', local:'', pos:'35% 22%'},  /* circuito de corrida da Ibiapaba, Tianguá */
+      {src:'fotos/esportes/esportes-02.jpg', titulo:'', ano:'', local:''},  /* DSCF0249 */
+      {src:'fotos/esportes/esportes-03.jpg', titulo:'', ano:'', local:''},  /* DSCF5621 */
+      {src:'fotos/esportes/esportes-04.jpg', titulo:'', ano:'', local:''},  /* DSCF9717 */
+      {src:'fotos/esportes/esportes-05.jpg', titulo:'', ano:'', local:''},  /* DSCF9937 */
+      {src:'fotos/esportes/esportes-06.jpg', titulo:'', ano:'', local:''}   /* NAT_2375 */
+    ]
+  },
+  {
+    id:'reels', nome:'Reels', tipo:'reels',
+    fotos:[
+      /* yt = id do vídeo (o trecho depois de /shorts/ na URL).
+         O vídeo toca dentro do site, em overlay — não redireciona. */
+      {yt:'cudwsyG2p7Y', thumb:'fotos/reels/reel-01.jpg', titulo:'Jovens pelo Clima · MiniDoc 2025',                plataforma:'YouTube'},
+      {yt:'EO3uiGWJ-Mw', thumb:'fotos/reels/reel-02.jpg', titulo:'Exames laboratoriais · Dr. Miguel Marcelo',       plataforma:'YouTube'},
+      {yt:'WOotxWyTT3k', thumb:'fotos/reels/reel-03.jpg', titulo:'Dia dos Namorados · Villa Manju',                 plataforma:'YouTube'},
+      {yt:'xbMAcTSYjAM', thumb:'fotos/reels/reel-04.jpg', titulo:'Iasmin Taumaturgo · Mentoria Clínica',            plataforma:'YouTube'},
+      {yt:'FcI5czYipCA', thumb:'fotos/reels/reel-05.jpg', titulo:'Colação de Grau Medicina Uninta · Turma 52',      plataforma:'YouTube'}
+    ]
+  }
+];
+
+const ICONE_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+
+/* ============================================================
+   VITRINE
+   ============================================================ */
+const vitrine = document.getElementById('vitrine');
+DADOS.forEach((cat,i)=>{
+  const ehReels = cat.tipo==='reels';
+  const capa = ehReels ? cat.fotos[0].thumb : cat.fotos[0].src;
+  const capaPos = cat.fotos[0].pos ? ` style="object-position:${cat.fotos[0].pos}"` : '';
+  const unidade = ehReels ? 'reels' : 'fotos';
+  const p = document.createElement('article');
+  p.className = 'painel'+(ehReels?' reels':'');
+  p.tabIndex = 0;
+  p.setAttribute('role','button');
+  p.setAttribute('aria-label',`Abrir seção: ${cat.nome}`);
+  p.innerHTML = `
+    <img src="${capa}" alt="${cat.nome}" loading="eager"${capaPos}>
+    ${ehReels?`<span class="play">${ICONE_PLAY}</span>`:''}
+    <div class="cab">
+      <h2>${cat.nome}</h2>
+      <div class="meta">
+        <span class="qtd">${String(cat.fotos.length).padStart(2,'0')} ${unidade}</span>
+        <span class="abrir">${ehReels?'Assistir':'Ver galeria'}</span>
+      </div>
+    </div>`;
+  p.addEventListener('click',()=>abrirGaleria(i));
+  p.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirGaleria(i);}
+  });
+  vitrine.appendChild(p);
+});
+
+/* ============================================================
+   GALERIA / CARROSSEL
+   ============================================================ */
+const galeria = document.getElementById('galeria');
+const gTitulo = document.getElementById('gTitulo');
+const gQtd    = document.getElementById('gQtd');
+const gPista  = document.getElementById('gPista');
+const gPalco  = document.getElementById('gPalco');
+const gFio    = document.getElementById('gFio');
+const gPrev   = document.getElementById('gPrev');
+const gNext   = document.getElementById('gNext');
+
+let catAtual = 0, fotoAtual = 0, cartoes = [];
+
+function dims(){
+  const mobile = window.innerWidth <= 768;
+  const ehReels = DADOS[catAtual].tipo==='reels';
+  const h = gPalco.clientHeight;
+  if(ehReels){ /* proporção vertical 9:16, formato nativo de reel */
+    const hA = mobile ? Math.min(h*.92,560) : h*.92;
+    const hL = mobile ? Math.min(h*.66,420) : h*.64;
+    return {wAtivo:hA*9/16, hAtivo:hA, wLado:hL*9/16, hLado:hL, gap:mobile?12:20};
+  }
+  return mobile ? {
+    wAtivo: Math.min(window.innerWidth*.8, 420),
+    hAtivo: Math.min(h*.92, 540),
+    wLado:  Math.min(window.innerWidth*.34, 180),
+    hLado:  Math.min(h*.68, 400),
+    gap: 12
+  } : {
+    wAtivo: Math.min(window.innerWidth*.44, 780),
+    hAtivo: h*.92,
+    wLado:  Math.min(window.innerWidth*.14, 270),
+    hLado:  h*.64,
+    gap: 20
+  };
+}
+
+function aplicarDims(){
+  const d = dims();
+  gPista.style.gap = d.gap+'px';
+  document.documentElement.style.setProperty('--w-ativo', d.wAtivo+'px');
+  document.documentElement.style.setProperty('--h-ativo', d.hAtivo+'px');
+  document.documentElement.style.setProperty('--w-lado',  d.wLado+'px');
+  document.documentElement.style.setProperty('--h-lado',  d.hLado+'px');
+}
+
+function abrirGaleria(i){
+  catAtual = i; fotoAtual = 0;
+  const cat = DADOS[i];
+  const ehReels = cat.tipo==='reels';
+  gTitulo.textContent = cat.nome;
+  gQtd.textContent = String(cat.fotos.length).padStart(2,'0')+(ehReels?' reels':' fotos');
+  gPista.innerHTML = '';
+  cartoes = cat.fotos.map((f,j)=>{
+    const c = document.createElement('div');
+    c.className = 'cartao';
+    const selos = ehReels
+      ? `<span class="selo dourado">${f.plataforma}</span><span class="selo">Reel</span>`
+      : `<span class="selo dourado">${cat.nome}</span>`
+        + [f.ano,f.local].filter(Boolean).map(v=>`<span class="selo">${v}</span>`).join('');
+    c.innerHTML = `
+      <img src="${ehReels?f.thumb:f.src}" alt="${f.titulo||cat.nome}" loading="lazy"${f.pos?` style="object-position:${f.pos}"`:''}>
+      <span class="num">${String(j+1).padStart(2,'0')}</span>
+      ${ehReels?`<span class="r-play">${ICONE_PLAY}</span>`:''}
+      ${f.titulo?`<span class="legenda">${f.titulo}</span>`:''}
+      <div class="selos">${selos}</div>`;
+    c.addEventListener('click',()=>{
+      if(j!==fotoAtual){focar(j);return;}
+      if(ehReels) abrirPlayer(f);
+      else abrirLightbox();
+    });
+    gPista.appendChild(c);
+    return c;
+  });
+  galeria.classList.add('aberta');
+  requestAnimationFrame(()=>{aplicarDims();focar(0,true);});
+}
+
+function fecharGaleria(){galeria.classList.remove('aberta');}
+
+function focar(j,instantaneo=false){
+  const cat = DADOS[catAtual];
+  fotoAtual = Math.max(0,Math.min(j,cat.fotos.length-1));
+  cartoes.forEach((c,k)=>c.classList.toggle('ativo',k===fotoAtual));
+  const d = dims();
+  const centro = fotoAtual*(d.wLado+d.gap) + d.wAtivo/2;
+  const x = gPalco.clientWidth/2 - centro;
+  if(instantaneo) gPista.style.transitionDuration = '0s';
+  gPista.style.transform = `translate(${x}px,-50%)`;
+  if(instantaneo) requestAnimationFrame(()=>gPista.style.transitionDuration='');
+  gFio.style.width = ((fotoAtual+1)/cat.fotos.length*100)+'%';
+  gPrev.disabled = fotoAtual===0;
+  gNext.disabled = fotoAtual===cat.fotos.length-1;
+}
+
+gPrev.addEventListener('click',()=>focar(fotoAtual-1));
+gNext.addEventListener('click',()=>focar(fotoAtual+1));
+document.getElementById('gVoltar').addEventListener('click',fecharGaleria);
+
+/* toque / arraste (mobile e desktop) */
+let x0 = null;
+gPalco.addEventListener('pointerdown',e=>{x0 = e.clientX;});
+gPalco.addEventListener('pointerup',e=>{
+  if(x0===null) return;
+  const dx = e.clientX - x0; x0 = null;
+  if(Math.abs(dx) > 40) focar(fotoAtual + (dx<0?1:-1));
+});
+
+/* rolagem horizontal do mouse/trackpad */
+let travaRoda = 0;
+gPalco.addEventListener('wheel',e=>{
+  const delta = Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  const agora = Date.now();
+  if(Math.abs(delta)>18 && agora-travaRoda>420){
+    travaRoda = agora;
+    focar(fotoAtual + (delta>0?1:-1));
+  }
+  e.preventDefault();
+},{passive:false});
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+const lightbox = document.getElementById('lightbox');
+const lbImg    = document.getElementById('lbImg');
+const lbRotulo = document.getElementById('lbRotulo');
+
+function abrirLightbox(){
+  const cat = DADOS[catAtual], f = cat.fotos[fotoAtual];
+  lbImg.src = f.src;
+  lbImg.alt = f.titulo || cat.nome;
+  lbRotulo.textContent = [cat.nome,f.titulo,f.ano].filter(Boolean).join(' · ');
+  lightbox.classList.add('aberta');
+}
+function fecharLightbox(){lightbox.classList.remove('aberta');}
+lightbox.addEventListener('click',fecharLightbox);
+
+/* ============================================================
+   PLAYER — reel embutido (iframe do YouTube em 9:16)
+   ============================================================ */
+const player   = document.getElementById('player');
+const plFrame  = document.getElementById('plFrame');
+const plTitulo = document.getElementById('plTitulo');
+const plLink   = document.getElementById('plLink');
+
+function abrirPlayer(f){
+  plFrame.src = `https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+  plFrame.title = f.titulo;
+  plTitulo.textContent = f.titulo;
+  plLink.href = `https://youtube.com/shorts/${f.yt}`;
+  player.classList.add('aberta');
+}
+function fecharPlayer(){
+  player.classList.remove('aberta');
+  plFrame.src = ''; /* zera o iframe p/ o vídeo parar de tocar ao fechar */
+}
+player.addEventListener('click',fecharPlayer);
+document.getElementById('plCaixa').addEventListener('click',e=>e.stopPropagation());
+document.getElementById('plFechar').addEventListener('click',fecharPlayer);
+
+/* ============================================================
+   TECLADO + REDIMENSIONAMENTO
+   ============================================================ */
+document.addEventListener('keydown',e=>{
+  if(player.classList.contains('aberta')){
+    if(e.key==='Escape') fecharPlayer();
+    return;
+  }
+  if(lightbox.classList.contains('aberta')){
+    if(e.key==='Escape') fecharLightbox();
+    return;
+  }
+  if(!galeria.classList.contains('aberta')) return;
+  const cat = DADOS[catAtual];
+  if(e.key==='Escape') fecharGaleria();
+  if(e.key==='ArrowRight') focar(fotoAtual+1);
+  if(e.key==='ArrowLeft')  focar(fotoAtual-1);
+  if(e.key==='Enter'){
+    if(cat.tipo==='reels') abrirPlayer(cat.fotos[fotoAtual]);
+    else abrirLightbox();
+  }
+});
+
+window.addEventListener('resize',()=>{
+  if(galeria.classList.contains('aberta')){aplicarDims();focar(fotoAtual,true);}
+});
+
+/* ============================================================
+   DEEP-LINK — /galeria#eventos abre a seção direto
+   ============================================================ */
+const secaoHash = DADOS.findIndex(c => c.id === location.hash.replace('#',''));
+if(secaoHash >= 0) abrirGaleria(secaoHash);
+</script>
+</body>
+</html>

@@ -13,6 +13,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.natalierjunior.com.br/galeria/</loc>
+    <lastmod>2026-07-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.natalierjunior.com.br/galeria/fotos/eventos/eventos-01.jpg</image:loc>
+      <image:title>Galeria de fotografia de Natalier Júnior — Eventos, Marketing, Cerimônias, Esportes e Reels</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.natalierjunior.com.br/#sobre-mim</loc>
     <lastmod>2026-05-28</lastmod>
     <changefreq>monthly</changefreq>
