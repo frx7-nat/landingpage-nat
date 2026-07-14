@@ -26,6 +26,7 @@ export default function Navbar() {
 
     const navLinks = [
         { id: 'top', label: 'Início' },
+        { id: 'galeria', label: 'Galeria' },
         { id: 'sobre-mim', label: 'Quem sou eu' },
         { id: 'frx', label: 'FRX' },
         { id: 'avaliacoes', label: 'Avaliações' },

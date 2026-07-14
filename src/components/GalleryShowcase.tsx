@@ -108,7 +108,7 @@ export default function GalleryShowcase() {
                         href="/galeria/"
                         className="group flex items-center gap-2 bg-tomato-500 text-white px-8 py-4 rounded-full font-barlow-condensed font-bold uppercase tracking-widest hover:bg-tomato-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-tomato-500/30 cursor-pointer"
                     >
-                        conheça meu trabalho
+                        explorar a galeria completa
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>
