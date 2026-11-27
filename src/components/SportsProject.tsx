@@ -17,7 +17,7 @@ const SportsProject: React.FC = () => {
     const prevImage = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
 
     return (
-        <section id="frx" className="relative w-full bg-[#0b0b0b] overflow-hidden">
+        <section id="frx" className="relative w-full bg-[#111213] overflow-hidden">
             {/* O flex-col atua no mobile (criando o empilhamento). No lg, volta a ser block para preservar as posições absolutas */}
             <div className="relative w-full max-w-[1920px] mx-auto flex flex-col lg:block py-16 lg:py-0 gap-8 min-h-screen lg:min-h-0">
 
@@ -29,8 +29,8 @@ const SportsProject: React.FC = () => {
                         alt="Projeto FRX Fotografia Esportiva"
                         className="w-full h-auto opacity-15 mix-blend-lighten"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0b] via-[#0b0b0b]/60 to-transparent"></div>
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#0b0b0b] via-transparent to-[#0b0b0b]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#111213] via-[#111213]/60 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#111213] via-transparent to-[#111213]"></div>
                 </div>
 
                 {/* Background para Mobile: cover para moldura dos grafismos sem amassar */}
@@ -40,7 +40,7 @@ const SportsProject: React.FC = () => {
                         alt="Background Mobile Fundo"
                         className="w-full h-full object-cover object-center opacity-10 mix-blend-lighten"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#0b0b0b] via-[#0b0b0b]/80 to-[#0b0b0b]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-b from-[#111213] via-[#111213]/80 to-[#111213]"></div>
                 </div>
 
                 {/* ---------------- 1. CONTEÚDO ESQUERDA (Títulos e Textos) ---------------- */}
@@ -54,8 +54,8 @@ const SportsProject: React.FC = () => {
                 ">
                     {/* Linha laranja + FOTOGRAFIA ESPORTIVA DE ELITE */}
                     <div className="flex items-center gap-4 mb-4 lg:mb-6">
-                        <div className="w-8 sm:w-12 h-[2px] bg-[#FF5722]"></div>
-                        <span className="text-[#FF5722] font-barlow-condensed font-bold text-xs sm:text-sm tracking-[0.2em] uppercase">
+                        <div className="w-8 sm:w-12 h-[2px] bg-[#ec3e13]"></div>
+                        <span className="text-[#ec3e13] font-barlow-condensed font-bold text-xs sm:text-sm tracking-[0.2em] uppercase">
                             O Fotógrafo RX - Fotografia Esportiva
                         </span>
                     </div>
@@ -70,7 +70,7 @@ const SportsProject: React.FC = () => {
                     ">
                         <div>CAPTURANDO</div>
                         <div className="flex justify-center lg:justify-start gap-3 lg:gap-4 my-1 lg:my-2">
-                            <span className="text-transparent [-webkit-text-stroke:1.5px_#FF5722] lg:[-webkit-text-stroke:2px_#FF5722]">INSTANTE</span>
+                            <span className="text-transparent [-webkit-text-stroke:1.5px_#ec3e13] lg:[-webkit-text-stroke:2px_#ec3e13]">INSTANTE</span>
                             <span>DECISIVO</span>
                         </div>
                     </h2>
@@ -103,7 +103,7 @@ const SportsProject: React.FC = () => {
                     <div className="flex items-center justify-center lg:justify-start gap-6 lg:gap-10 mt-10 lg:mt-12">
                         <div className="flex flex-col">
                             <span className="text-4xl lg:text-5xl font-bebas font-normal text-white flex items-baseline">
-                                3<span className="text-[#FF5722] text-2xl lg:text-3xl ml-1 font-sans">k</span>
+                                3<span className="text-[#ec3e13] text-2xl lg:text-3xl ml-1 font-sans">k</span>
                             </span>
                             <span className="text-[#A0A0A0] text-[0.65rem] lg:text-xs font-barlow-condensed font-bold tracking-[0.2em] uppercase mt-1">
                                 Atletas Fotografados
@@ -114,7 +114,7 @@ const SportsProject: React.FC = () => {
 
                         <div className="flex flex-col">
                             <span className="text-4xl lg:text-5xl font-bebas font-normal text-white flex items-baseline">
-                                8<span className="text-[#FF5722] text-2xl lg:text-3xl ml-1 font-sans">+</span>
+                                8<span className="text-[#ec3e13] text-2xl lg:text-3xl ml-1 font-sans">+</span>
                             </span>
                             <span className="text-[#A0A0A0] text-[0.65rem] lg:text-xs font-barlow-condensed font-bold tracking-[0.2em] uppercase mt-1">
                                 Anos de Experiência

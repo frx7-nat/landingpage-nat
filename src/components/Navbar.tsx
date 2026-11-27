@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
+    const [scrolled, setScrolled] = useState(() => window.scrollY > 50);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -10,12 +10,20 @@ export default function Navbar() {
             setScrolled(window.scrollY > 50);
         };
 
+        const frame = requestAnimationFrame(handleScroll);
         window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', handleScroll);
+        };
     }, []);
 
     const scrollToSection = (id: string) => {
         setIsMobileMenuOpen(false); // Close menu on click
+        if (id === 'top') {
+            window.location.assign('/');
+            return;
+        }
         const element = document.getElementById(id);
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
@@ -26,6 +34,9 @@ export default function Navbar() {
 
     const navLinks = [
         { id: 'top', label: 'Início' },
+        { id: 'galeria', label: 'Filmes' },
+        { id: 'servicos', label: 'O que eu faço' },
+        { id: 'equipamentos', label: 'Equipamentos' },
         { id: 'sobre-mim', label: 'Quem sou eu' },
         { id: 'frx', label: 'FRX' },
         { id: 'avaliacoes', label: 'Avaliações' },
@@ -34,16 +45,17 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || isMobileMenuOpen
+            data-quiet={!scrolled && !isMobileMenuOpen}
+            className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || isMobileMenuOpen
                 ? 'bg-gunmetal-950/90 backdrop-blur-md shadow-lg py-4 border-b border-gunmetal-800/50'
                 : 'bg-transparent py-6'
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center relative">
                 {/* Logo/Name - Top Left */}
-                <div
-                    onClick={() => scrollToSection('top')}
-                    className={`cursor-pointer transition-colors flex flex-col z-50 ${scrolled || isMobileMenuOpen ? 'text-white' : 'text-soft-linen-50 drop-shadow-md'
+                <a
+                    href="/"
+                    className={`site-header-identity cursor-pointer transition-colors flex flex-col z-50 ${scrolled || isMobileMenuOpen ? 'text-white' : 'text-soft-linen-50 drop-shadow-md'
                         }`}
                 >
                     <span className="font-bebas font-normal tracking-wide text-2xl leading-none uppercase">
@@ -52,15 +64,15 @@ export default function Navbar() {
                     <span className={`text-[0.65rem] font-barlow-condensed font-bold tracking-[0.2em] uppercase mt-1 ${scrolled || isMobileMenuOpen ? 'text-platinum-300' : 'text-soft-linen-200'}`}>
                         Audiovisual Estratégico
                     </span>
-                </div>
+                </a>
 
                 {/* Desktop Navigation Links */}
-                <div className="hidden md:flex items-center gap-1 xl:gap-2">
+                <div className="site-header-navigation hidden xl:flex items-center gap-1 xl:gap-2">
                     {navLinks.map((item) => (
                         <button
                             key={item.id}
                             onClick={() => scrollToSection(item.id)}
-                            className={`px-3 lg:px-4 py-2 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-sm transition-all ${scrolled
+                            className={`px-2 xl:px-3 py-2 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-sm transition-all ${scrolled
                                 ? 'text-platinum-200 hover:text-white hover:bg-gunmetal-800'
                                 : 'text-platinum-100/90 hover:text-white hover:bg-gunmetal-950/30'
                                 }`}
@@ -78,11 +90,11 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Menu Toggle Button */}
-                <div className="md:hidden flex items-center z-50">
+                <div className="site-header-navigation xl:hidden flex items-center z-50">
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         className={`p-2 rounded-full transition-colors ${scrolled || isMobileMenuOpen ? 'text-white hover:bg-gunmetal-800' : 'text-white drop-shadow-md'}`}
-                        aria-label="Toggle menu"
+                        aria-label="Abrir menu" aria-expanded={isMobileMenuOpen}
                     >
                         {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
                     </button>
@@ -90,7 +102,7 @@ export default function Navbar() {
 
                 {/* Mobile Navigation Menu Dropdown */}
                 {isMobileMenuOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-4 mx-4 bg-gunmetal-950/95 backdrop-blur-xl border border-gunmetal-800/50 rounded-2xl shadow-2xl p-6 flex flex-col gap-4 md:hidden animate-in fade-in slide-in-from-top-4 origin-top z-40">
+                    <div className="absolute top-full left-0 right-0 mt-4 mx-4 bg-gunmetal-950/95 backdrop-blur-xl border border-gunmetal-800/50 rounded-2xl shadow-2xl p-6 flex flex-col gap-4 xl:hidden animate-in fade-in slide-in-from-top-4 origin-top z-40">
                         {navLinks.map((item) => (
                             <button
                                 key={item.id}

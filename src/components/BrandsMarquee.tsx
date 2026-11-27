@@ -9,8 +9,8 @@ const logos = [
 
 export default function BrandsMarquee() {
     return (
-        <section 
-            className="py-16 bg-[#0b0b0b] overflow-hidden relative" 
+        <section
+            className="py-16 bg-[#111213] overflow-hidden relative"
             id="parceiros"
             style={{
                 backgroundImage: 'repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 10px)'
@@ -18,26 +18,26 @@ export default function BrandsMarquee() {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 relative z-10">
                 <div className="flex items-center justify-center gap-4 md:gap-6">
-                    <div className="h-[1px] w-12 md:w-32 bg-gradient-to-l from-[#FF5722] to-transparent opacity-80"></div>
-                    <h3 className="text-xs md:text-sm font-barlow-condensed font-bold text-center text-[#FF5722] tracking-[0.3em] uppercase whitespace-nowrap">
+                    <div className="h-[1px] w-12 md:w-32 bg-gradient-to-l from-[#ec3e13] to-transparent opacity-80"></div>
+                    <h3 className="text-xs md:text-sm font-barlow-condensed font-bold text-center text-[#ec3e13] tracking-[0.3em] uppercase whitespace-nowrap">
                         PARCEIROS & CLIENTES
                     </h3>
-                    <div className="h-[1px] w-12 md:w-32 bg-gradient-to-r from-[#FF5722] to-transparent opacity-80"></div>
+                    <div className="h-[1px] w-12 md:w-32 bg-gradient-to-r from-[#ec3e13] to-transparent opacity-80"></div>
                 </div>
             </div>
-            
+
             <div className="relative flex w-full bg-black/60 py-10 shadow-inner">
                 {/* Gradient Masks for smooth fade on edges */}
-                <div className="absolute top-0 bottom-0 left-0 w-24 md:w-48 z-10 bg-gradient-to-r from-[#0b0b0b] to-transparent pointer-events-none"></div>
-                <div className="absolute top-0 bottom-0 right-0 w-24 md:w-48 z-10 bg-gradient-to-l from-[#0b0b0b] to-transparent pointer-events-none"></div>
+                <div className="absolute top-0 bottom-0 left-0 w-24 md:w-48 z-10 bg-gradient-to-r from-[#111213] to-transparent pointer-events-none"></div>
+                <div className="absolute top-0 bottom-0 right-0 w-24 md:w-48 z-10 bg-gradient-to-l from-[#111213] to-transparent pointer-events-none"></div>
 
                 <div className="flex w-fit animate-marquee hover:[animation-play-state:paused] items-center">
                     {/* Double the array for seamless infinite scroll */}
                     {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
-                        <div key={i} className="flex-none w-56 md:w-64 flex items-center justify-center relative grayscale opacity-30 hover:grayscale-0 hover:opacity-100 transition-all duration-300 px-8">
+                        <div key={i} className="flex-none w-56 md:w-64 flex items-center justify-center relative grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 px-8">
                             {logo}
                             {/* Linha separadora vertical no lado direito */}
-                            <div className="absolute right-0 top-1/2 -translate-y-1/2 h-16 w-[1px] bg-gradient-to-b from-transparent via-[#FF5722]/30 to-transparent"></div>
+                            <div className="absolute right-0 top-1/2 -translate-y-1/2 h-16 w-[1px] bg-gradient-to-b from-transparent via-[#ec3e13]/30 to-transparent"></div>
                         </div>
                     ))}
                 </div>

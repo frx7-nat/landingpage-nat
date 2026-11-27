@@ -1,52 +1,21 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { VideoPlayer } from './ui/VideoPlayer';
+import { quoteLink } from '../data/contact';
 
-export default function Offer() {
+export interface OfferProps { className?: string }
+export function Offer({ className = '' }: OfferProps) {
     return (
-        <section className="py-24 bg-gunmetal-950 relative overflow-hidden" id="offer">
-            {/* Decorative patterns */}
-            <div className="absolute top-0 right-0 w-1/2 h-full bg-gunmetal-900 rounded-l-full opacity-50 -translate-y-1/4 translate-x-1/4 blur-3xl"></div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-                    {/* Left Column (Content & CTA) */}
-                    <div className="text-center flex flex-col items-center">
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bebas font-normal tracking-wide uppercase text-white mb-8">
-                            <span className="whitespace-nowrap">Aguardo você para criarmos</span> <br />
-                            <span className="text-tomato-500 whitespace-nowrap">algo à sua medida</span>
-                        </h2>
-
-                        <a
-                            href="https://wa.me/558892249229"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 bg-fern-500 text-white px-8 py-5 rounded-full font-barlow-condensed font-bold uppercase tracking-widest text-lg hover:bg-fern-600 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-fern-500/30 group mb-8"
-                        >
-                            <MessageCircle size={24} />
-                            Iniciar conversa no WhatsApp
-                            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform ml-2 opacity-80" />
-                        </a>
-
-                    </div>
-
-
-                    {/* Right Column (Video) */}
-                    <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto lg:mr-0 lg:ml-auto">
-                        {/* Video Embed */}
-                        <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gunmetal-700/50 bg-gunmetal-900">
-                            <iframe
-                                className="absolute inset-0 w-full h-full"
-                                src="https://www.youtube.com/embed/ousSScVbkys?controls=1&rel=0&modestbranding=1"
-                                title="Vídeo de Apresentação"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            ></iframe>
-                        </div>
-
-                    </div>
-
+        <section className={`bg-gunmetal-950 py-20 text-soft-linen-50 md:py-28 ${className}`} id="offer">
+            <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:px-8 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <p className="section-label">Orçamento</p>
+                    <h2 className="type-heading mb-7">O que vamos <span className="type-editorial">filmar?</span></h2>
+                    <p className="mb-9 max-w-sm text-lg text-gunmetal-300">Me conte o que você quer produzir, em qual cidade e para quando. Com esses detalhes, posso consultar a agenda e preparar uma proposta para o seu projeto.</p>
+                    <a href={quoteLink()} target="_blank" rel="noopener noreferrer" className="action-button">Consultar disponibilidade <ArrowUpRight size={18} aria-hidden="true" /></a>
                 </div>
+                <VideoPlayer videoId="ousSScVbkys" title="Apresentação de Natalier Júnior" poster="/about-natalier.jpg" className="w-full" />
             </div>
         </section>
     );
 }
+export default Offer;

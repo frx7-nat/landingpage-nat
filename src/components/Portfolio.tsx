@@ -1,132 +1,42 @@
-import { useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useCallback, useState } from 'react';
+import { ArrowUpRight, Play } from 'lucide-react';
+import { ProjectDialog } from './ui/ProjectDialog';
 
 const projects = [
-    {
-        category: 'Documentário Institucional',
-        title: 'JOVENS PELO CLIMA 2025',
-        image: '/jovens-pelo-clima.jpg'
-    },
-    {
-        category: 'Material Empresarial',
-        title: 'VULKAN STRENGTH',
-        image: '/material-empresarial.jpg'
-    },
-    {
-        category: 'Produção de Conteúdo',
-        title: 'NUTRICIONISTA, AYMI LINHARES',
-        image: '/aymi-linhares.jpg'
-    },
-    {
-        category: 'Fotografia Esportiva',
-        title: 'SEROOCLUB',
-        image: '/fotografia-esportiva.jpg'
-    },
-    {
-        category: 'Fotografia Corporativa',
-        title: 'ABERTURA CÂMARA DE VEREADORES DE COREAÚ 2026',
-        image: '/camara-coreau.jpg'
-    },
-    {
-        category: 'Eventos',
-        title: 'VIRADA DE ANO CAFÉ JERI',
-        image: '/virada-cafe-jeri.png'
-    }
+    { category: 'Documentário institucional', title: 'Jovens pelo Clima 2025', service: 'um documentário', image: '/jovens-pelo-clima.jpg', videoId: 'cudwsyG2p7Y', vertical: true, gallery: 'reels' },
+    { category: 'Material empresarial', title: 'Vulkan Strength', service: 'uma produção para minha marca', image: '/material-empresarial.jpg', gallery: 'marketing' },
+    { category: 'Produção de conteúdo', title: 'Aymi Linhares', service: 'conteúdo para redes sociais', image: '/aymi-linhares.jpg', gallery: 'marketing' },
+    { category: 'Fotografia esportiva', title: 'Serooclub', service: 'uma cobertura esportiva', image: '/fotografia-esportiva.jpg', gallery: 'esportes' },
+    { category: 'Fotografia corporativa', title: 'Câmara de Vereadores de Coreaú 2026', service: 'fotografia corporativa', image: '/camara-coreau.jpg', gallery: 'eventos' },
+    { category: 'Eventos', title: 'Virada de ano · Café Jeri', service: 'uma cobertura de evento', image: '/virada-cafe-jeri.png', gallery: 'eventos' },
 ];
 
-export default function Portfolio() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const scrollRef = useRef<HTMLDivElement>(null);
-    const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+export interface PortfolioProps { className?: string }
 
-    useGSAP(() => {
-        gsap.fromTo(cardsRef.current.filter(Boolean),
-            { opacity: 0, scale: 0.9 },
-            {
-                opacity: 1, scale: 1,
-                duration: 1.4, stagger: 0.18, ease: 'power2.out',
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top 75%',
-                    toggleActions: 'play none none none',
-                },
-            }
-        );
-    }, []);
-
-    const scroll = (direction: 'left' | 'right') => {
-        if (scrollRef.current) {
-            const scrollAmount = scrollRef.current.clientWidth * 0.75;
-            scrollRef.current.scrollBy({
-                left: direction === 'left' ? -scrollAmount : scrollAmount,
-                behavior: 'smooth',
-            });
-        }
-    };
-
+export function Portfolio({ className = '' }: PortfolioProps) {
+    const [selected, setSelected] = useState<{ index: number; originImage: HTMLImageElement | null } | null>(null);
+    const closeProject = useCallback(() => setSelected(null), []);
+    const project = selected === null ? null : projects[selected.index];
     return (
-        <section ref={sectionRef} className="py-24 bg-gunmetal-950 text-white" id="portfolio">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                    <div>
-                        <h2 className="text-sm font-barlow-condensed font-bold text-tomato-500 tracking-widest uppercase mb-3">Portfólio</h2>
-                        <h3 className="text-4xl md:text-6xl font-bebas font-normal tracking-wide uppercase">Projetos Recentes</h3>
-                    </div>
-                    <p className="text-platinum-300 font-barlow font-normal max-w-sm">
-                        Explore alguns dos trabalhos que ganharam forma através das nossas lentes.
-                    </p>
-                </div>
-
-                <div className="relative">
-                    <div
-                        ref={scrollRef}
-                        className="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar"
-                        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                    >
-                        {projects.map((project, idx) => (
-                            <div
-                                key={idx}
-                                ref={(el) => { cardsRef.current[idx] = el; }}
-                                className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-gunmetal-900 flex-none w-[80vw] sm:w-[55vw] md:w-[40vw] lg:w-[calc(33.333%-16px)] snap-center"
-                            >
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-950 via-gunmetal-900/40 to-transparent opacity-90 transition-opacity duration-300" />
-
-                                <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                    <span className="text-tomato-400 text-sm font-barlow-condensed font-bold tracking-widest uppercase mb-2 block">
-                                        {project.category}
-                                    </span>
-                                    <h4 className="text-xl md:text-2xl font-barlow-condensed font-bold uppercase tracking-widest text-white drop-shadow-md">
-                                        {project.title}
-                                    </h4>
-                                </div>
+        <section id="portfolio" className={`bg-gunmetal-950 pb-20 pt-8 text-soft-linen-50 md:pb-28 ${className}`}>
+            <div className="mx-auto max-w-7xl px-6 md:px-8">
+                <div className="mb-12 flex flex-wrap items-end justify-between gap-6"><div><p className="section-label">Portfólio</p><h2 className="type-heading">Histórias que<br /><span className="type-editorial">ganharam forma.</span></h2></div><a href="/galeria/" className="inline-flex items-center gap-3 border-b border-white/30 pb-2 text-sm">Galeria fotográfica <ArrowUpRight size={16} /></a></div>
+                <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+                    {projects.map((item, index) => (
+                        <button key={item.title} onClick={event => { setSelected({ index, originImage: event.currentTarget.querySelector('img') }); }} aria-label={`Abrir projeto — ${item.title}`} className={`group cursor-pointer text-left ${index === 0 ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''}`}>
+                            <div className={`relative overflow-hidden bg-gunmetal-900 ${index === 0 ? 'aspect-[4/3] lg:aspect-auto lg:h-[calc(100%-5.5rem)] lg:min-h-[32rem]' : 'aspect-[16/10]'}`}>
+                                <img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                                <span className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/20 backdrop-blur transition-colors group-hover:bg-tomato-500">{item.videoId ? <Play size={19} /> : <ArrowUpRight size={20} />}</span>
                             </div>
-                        ))}
-                    </div>
-
-                    <button
-                        onClick={() => scroll('left')}
-                        className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-12 h-12 items-center justify-center rounded-full bg-gunmetal-800/80 text-white backdrop-blur-md border border-white/10 hover:bg-gunmetal-700 hover:border-white/30 transition-all duration-300 shadow-lg"
-                    >
-                        <ChevronLeft size={24} />
-                    </button>
-                    <button
-                        onClick={() => scroll('right')}
-                        className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-12 h-12 items-center justify-center rounded-full bg-gunmetal-800/80 text-white backdrop-blur-md border border-white/10 hover:bg-gunmetal-700 hover:border-white/30 transition-all duration-300 shadow-lg"
-                    >
-                        <ChevronRight size={24} />
-                    </button>
+                            <p className="mb-2 mt-4 text-xs uppercase tracking-[0.16em] text-tomato-400">{item.category}</p>
+                            <h3 className="font-barlow text-xl font-medium leading-tight tracking-tight md:text-2xl">{item.title}</h3>
+                        </button>
+                    ))}
                 </div>
             </div>
+            {project && <ProjectDialog {...project} originImage={selected?.originImage} onClose={closeProject} />}
         </section>
     );
 }
+export default Portfolio;

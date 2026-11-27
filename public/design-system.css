@@ -1,0 +1,40 @@
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/barlow-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+
+:root {
+  --color-md-surface: #111213;
+  --color-md-panel: #1a1d1e;
+  --color-md-paper: #f4f4f0;
+  --color-md-primary: #ec3e13;
+  --color-md-outline: #474f52;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Barlow', sans-serif;
+  --font-reading: 'Barlow', sans-serif;
+  --font-label: 'Barlow Condensed', sans-serif;
+  --font-editorial: Georgia, 'Times New Roman', serif;
+}
+.type-heading { font-family: var(--font-heading); font-weight: 600; font-size: clamp(2.4rem,4.5vw,4.4rem); line-height: 1.06; letter-spacing: -.035em; }
+.type-editorial { font-family: var(--font-editorial); font-weight: 400; font-style: italic; letter-spacing: -.035em; }
+.type-label { font-family: var(--font-label); font-size: .75rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+.brand-link { display: inline-flex; flex-direction: column; gap: .25rem; color: var(--color-md-paper); text-decoration: none; }
+.brand-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1; letter-spacing: .025em; }
+.brand-name em { color: var(--color-md-primary); font-style: normal; }
+.brand-caption { font-family: var(--font-label); font-weight: 600; font-size: .65rem; text-transform: uppercase; letter-spacing: .2em; }
+.brand-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1.25rem; border: 1px solid var(--color-md-primary); border-radius: 999px; background: var(--color-md-primary); color: white; font-family: var(--font-label); font-weight: 600; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
+.brand-action:hover { background: #bd320f; }
+
+[data-cover="esportes"] img.gallery-cover { object-position: 35% 22%; }
+@media (max-width: 1023px) {
+  [data-cover="esportes"] img.gallery-cover {
+    left: auto;
+    width: min(55%, 12rem);
+    object-position: 35% 17%;
+    mask-image: linear-gradient(to right, transparent, black 35%);
+  }
+}

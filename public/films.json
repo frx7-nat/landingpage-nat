@@ -1,0 +1,243 @@
+[
+  {
+    "title": "Academia Chronnus - E2 Arquitetura",
+    "category": "Arquitetura",
+    "image": "/films/capas/chronus-e2.webp",
+    "videoId": "_pbUq2f6Xf0",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "institucionais",
+    "duration": "4:20",
+    "highlight": true
+  },
+  {
+    "title": "A22 - Competição Crossfit",
+    "category": "Cobertura esportiva",
+    "image": "/films/capas/a22.webp",
+    "videoId": "z5HyZDiXOPw",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "esportes",
+    "duration": "0:53",
+    "highlight": true
+  },
+  {
+    "title": "Cerimônia do Jaleco - T6 Medicina Crateús",
+    "category": "Cerimônia acadêmica",
+    "image": "/films/capas/medicina-crateus.webp",
+    "videoId": "uJyH8mkRQgI",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "eventos",
+    "duration": "3:54",
+    "highlight": true
+  },
+  {
+    "title": "AIVA - Apresentação Software",
+    "category": "Tecnologia",
+    "image": "/films/capas/aiva.webp",
+    "videoId": "lFoKd73ljDc",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "institucionais",
+    "duration": "2:49"
+  },
+  {
+    "title": "Políticas Públicas para Mulheres - Christianne Coelho",
+    "category": "Comunicação pública",
+    "image": "/films/capas/politicas-para-mulheres.webp",
+    "videoId": "waQd5rDLxFk",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "institucionais",
+    "duration": "0:57"
+  },
+  {
+    "title": "Participe do Contêiner 3 - Vulkan",
+    "category": "Campanha",
+    "image": "/films/capas/vulkan-terceiro-conteiner.webp",
+    "videoId": "AUNoOAnplzE",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "marcas",
+    "duration": "0:23"
+  },
+  {
+    "title": "Abertura do Contêiner - Vulkan",
+    "category": "Campanha",
+    "image": "/films/capas/vulkan-abertura.webp",
+    "videoId": "b_ffJ535eTM",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "marcas",
+    "duration": "0:29"
+  },
+  {
+    "title": "Call to Action - Vulkan",
+    "category": "Campanha",
+    "image": "/films/capas/vulkan-convite.webp",
+    "videoId": "ePGT1osZtBs",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "marcas",
+    "duration": "0:14"
+  },
+  {
+    "title": "Mentoria Clínica IT - Reels",
+    "category": "Reel para redes sociais",
+    "image": "/films/capas/mentoria-clinica.webp",
+    "videoId": "ruQr78vMcvQ",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "marcas",
+    "duration": "0:31"
+  },
+  {
+    "title": "Unboxing Canon R8",
+    "category": "Equipamentos",
+    "image": "/films/capas/canon-r8.webp",
+    "videoId": "UNZA9nx_GGs",
+    "vertical": true,
+    "collection": "canal",
+    "featured": false,
+    "group": "canal",
+    "duration": "1:29"
+  },
+  {
+    "title": "Galaxy S23 Ultra: Você não precisa do último lançamento de 2026",
+    "category": "Análise de tecnologia",
+    "image": "https://i.ytimg.com/vi/nGFAhnbjuAI/hqdefault.jpg",
+    "videoId": "nGFAhnbjuAI",
+    "vertical": false,
+    "collection": "canal",
+    "featured": true,
+    "group": "canal"
+  },
+  {
+    "title": "Why the Fujifilm XT3 is More Exciting Than You Think",
+    "category": "Fotografia e câmeras",
+    "image": "https://i.ytimg.com/vi/5UCaPpI73XA/hqdefault.jpg",
+    "videoId": "5UCaPpI73XA",
+    "vertical": false,
+    "collection": "canal",
+    "featured": true,
+    "group": "canal"
+  },
+  {
+    "title": "E se eu usar minhas lentes Canon na Fuji?",
+    "category": "Lentes e adaptação",
+    "image": "https://i.ytimg.com/vi/MWEn0OMp2Kg/hqdefault.jpg",
+    "videoId": "MWEn0OMp2Kg",
+    "vertical": false,
+    "startSeconds": 43,
+    "collection": "canal",
+    "featured": true,
+    "group": "canal"
+  },
+  {
+    "title": "Jovens pelo Clima - MiniDoc 2025",
+    "category": "Documentário institucional",
+    "image": "/galeria/fotos/reels/reel-01.jpg",
+    "videoId": "cudwsyG2p7Y",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "documentarios"
+  },
+  {
+    "title": "A importância dos exames laboratoriais - Dr. Miguel Marcelo",
+    "category": "Dr. Miguel Marcelo",
+    "image": "/galeria/fotos/reels/reel-02.jpg",
+    "videoId": "EO3uiGWJ-Mw",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": true,
+    "group": "marcas"
+  },
+  {
+    "title": "Dia dos Namorados - Villa Manju",
+    "category": "Villa Manju",
+    "image": "/galeria/fotos/reels/reel-03.jpg",
+    "videoId": "WOotxWyTT3k",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": true,
+    "group": "marcas"
+  },
+  {
+    "title": "Iasmin Taumaturgo - Mentoria Clínica",
+    "category": "Produção de conteúdo",
+    "image": "/galeria/fotos/reels/reel-04.jpg",
+    "videoId": "xbMAcTSYjAM",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": false,
+    "group": "marcas"
+  },
+  {
+    "title": "Colação de Grau Medicina Uninta - Turma 52",
+    "category": "Medicina Uninta",
+    "image": "/galeria/fotos/reels/reel-05.jpg",
+    "videoId": "FcI5czYipCA",
+    "vertical": true,
+    "collection": "projetos",
+    "featured": true,
+    "group": "eventos"
+  },
+  {
+    "title": "Everybody wants to rule the world - Jeri Travel",
+    "category": "Filme autoral",
+    "image": "/frames/jeri-0038.webp",
+    "videoId": "caOAsIC2R-4",
+    "vertical": false,
+    "collection": "canal",
+    "featured": false,
+    "group": "autorais"
+  },
+  {
+    "title": "Documentário Jovens Pelo Clima",
+    "category": "1ª edição · 2024",
+    "image": "/films/capas/jpc-24.webp",
+    "videoId": "Rz3Y2cU8aCU",
+    "vertical": false,
+    "startSeconds": 132,
+    "duration": "18:43",
+    "collection": "projetos",
+    "featured": true,
+    "series": "jovens-pelo-clima",
+    "group": "documentarios",
+    "shortTitle": "JPC 24"
+  },
+  {
+    "title": "Jovens pelo Clima 2025",
+    "category": "2ª edição · 2025",
+    "image": "/frames/jpc-1070.webp",
+    "videoId": "pSWj56HoaW8",
+    "vertical": false,
+    "duration": "18:46",
+    "collection": "projetos",
+    "featured": true,
+    "series": "jovens-pelo-clima",
+    "group": "documentarios",
+    "shortTitle": "JPC 25"
+  },
+  {
+    "title": "Como é fotografar o inverno no Ceará? Uma visita ao Talhado, em Alcântaras!",
+    "category": "Talhado · Alcântaras",
+    "image": "/frames/talhado-0136.webp",
+    "videoId": "OR7aTVlkWrQ",
+    "vertical": false,
+    "collection": "canal",
+    "featured": false,
+    "group": "autorais"
+  }
+]

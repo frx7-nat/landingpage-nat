@@ -1,11 +1,11 @@
 export default function About() {
     return (
-        <section className="py-12 md:py-24 bg-white relative" id="sobre-mim">
+        <section className="py-12 md:py-24 bg-soft-linen-50 relative" id="sobre-mim">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col lg:flex-row gap-6 md:gap-10 lg:gap-14 items-center justify-center">
 
                     <div className="relative w-full max-w-[200px] sm:max-w-xs md:max-w-md lg:w-[400px] shrink-0">
-                        <div className="aspect-square md:aspect-[4/5] w-full rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-xl md:shadow-2xl relative z-10">
+                        <div className="aspect-square md:aspect-[4/5] w-full rounded-sm overflow-hidden  relative z-10">
                             <img
                                 src="/about-natalier.jpg"
                                 alt="Natalier Júnior com a câmera"
@@ -13,17 +13,15 @@ export default function About() {
                             />
                         </div>
                         {/* Decorative block */}
-                        <div className="absolute -bottom-6 -right-6 lg:-bottom-8 lg:-right-8 w-48 h-48 lg:w-64 lg:h-64 bg-tomato-500 rounded-[3rem] -z-10 rotate-6 opacity-20 hidden md:block"></div>
-                        <div className="absolute -top-6 -left-6 lg:-top-8 lg:-left-8 w-24 h-24 lg:w-32 lg:h-32 bg-fern-500 rounded-full -z-10 opacity-20 hidden md:block"></div>
                     </div>
 
                     <div className="text-center lg:text-left mt-2 md:mt-0 flex-1 max-w-2xl">
-                        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bebas font-normal uppercase tracking-wide text-gunmetal-900 mb-4 md:mb-8 leading-none">
+                        <h2 className="type-heading text-gunmetal-900 mb-4 md:mb-8">
                             Muito prazer, <br className="hidden lg:block" />
-                            <span className="text-tomato-500">sou o Natalier Júnior.</span>
+                            <span className="type-editorial text-tomato-600">sou o Natalier Júnior.</span>
                         </h2>
 
-                        <div className="space-y-3 md:space-y-6 text-[0.9rem] sm:text-base md:text-lg text-gunmetal-600 font-barlow font-normal leading-relaxed text-justify lg:text-left">
+                        <div className="space-y-3 md:space-y-6 text-[0.9rem] sm:text-base md:text-lg text-gunmetal-600 font-barlow font-normal leading-relaxed text-left">
                             <p>
                                 Minha jornada com a imagem começou há 6 anos, quando a curiosidade esbarrou em uma câmera e transformou minha forma de enxergar o mundo.
                             </p>

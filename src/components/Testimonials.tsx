@@ -53,7 +53,7 @@ export default function Testimonials() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <div className="text-center mb-16">
                     <h2 className="text-sm font-barlow-condensed font-bold text-tomato-600 tracking-wider uppercase mb-3">Avaliações reais no Google</h2>
-                    <h3 className="text-4xl md:text-5xl font-bebas font-normal tracking-wide uppercase text-gunmetal-900">A voz de quem confia</h3>
+                    <h3 className="type-heading text-gunmetal-900">A voz de <span className="type-editorial">quem confia.</span></h3>
 
                     <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
                         <a
@@ -88,7 +88,7 @@ export default function Testimonials() {
                     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
                     {/* Google Maps */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-platinum-100 flex-none w-[85vw] sm:w-[400px] snap-center flex flex-col relative hover:-translate-y-2 transition-transform duration-300 overflow-hidden">
+                    <div className="bg-white p-8 rounded-sm border border-platinum-100 flex-none w-[85vw] sm:w-[400px] snap-center flex flex-col relative hover:-translate-y-1 transition-transform duration-300 overflow-hidden">
                         <div className="flex items-center gap-2 mb-4">
                             <MapPin size={18} className="text-tomato-500" />
                             <span className="font-barlow-condensed font-bold text-xs text-gunmetal-500 tracking-wider uppercase">Área de Atuação</span>
@@ -112,7 +112,7 @@ export default function Testimonials() {
                     {testimonials.map((test, index) => (
                         <div
                             key={index}
-                            className="bg-white p-8 rounded-3xl shadow-sm border border-platinum-100 flex-none w-[85vw] sm:w-[400px] snap-center flex flex-col relative hover:-translate-y-2 transition-transform duration-300"
+                            className="bg-white p-8 rounded-sm border border-platinum-100 flex-none w-[85vw] sm:w-[400px] snap-center flex flex-col relative hover:-translate-y-1 transition-transform duration-300"
                         >
                             <div className="flex gap-1 mb-6">
                                 {[...Array(5)].map((_, i) => (
