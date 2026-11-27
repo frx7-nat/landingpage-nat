@@ -373,13 +373,35 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 </style>
+  <link rel="stylesheet" href="/client-navigation.css" />
+  <script src="/client-navigation.js" defer></script>
 </head>
-<body>
+<body class="has-client-navigation">
 
-<header class="topo">
-  <a class="brand-link" href="/" aria-label="Natalier Júnior — início"><span class="brand-name">Natalier <em>Júnior</em></span><span class="brand-caption">Audiovisual estratégico</span></a>
-  <nav class="gallery-nav" aria-label="Navegação principal"><a href="/portfolio/#servicos">Voltar ao site</a><a href="/filmes/">Filmes</a><a href="/portfolio/#equipamentos">Equipamentos</a></nav>
-  <a class="brand-action" href="https://wa.me/5588992249229?text=Oi%2C%20Natalier!%20Quero%20um%20or%C3%A7amento%20para%20uma%20cobertura%20fotogr%C3%A1fica.%0AMeu%20projeto%3A%20___%0ACidade%3A%20___%0AData%20ou%20prazo%3A%20___" target="_blank" rel="noopener">Orçamento</a>
+<header class="client-header">
+  <div class="client-header-inner">
+    <a class="client-brand" href="/" aria-label="Natalier Júnior, início">Natalier <em>Júnior</em></a>
+    <nav class="client-primary" aria-label="Navegação principal">
+      <a href="/"><span aria-hidden="true">←</span> Início</a>
+      <a href="/contratacao/">Informações</a>
+      <a class="client-quote" href="https://wa.me/5588992249229?text=Oi%2C%20Natalier%21%20Quero%20um%20or%C3%A7amento%20para%20meu%20projeto.%0AMeu%20projeto%3A%20___%0ACidade%3A%20___%0AData%20ou%20prazo%3A%20___" target="_blank" rel="noopener noreferrer">Orçamento <span aria-hidden="true">↗</span></a>
+    </nav>
+    <details class="client-explore">
+      <summary>Explorar portfólio <span aria-hidden="true">⌄</span></summary>
+      <nav class="client-sections" aria-label="Explorar portfólio">
+        <a href="/portfolio/">Visão geral</a>
+        <a href="/filmes/">Todos os filmes</a>
+        <a href="/galeria/">Galeria de fotos</a>
+        <a href="/portfolio/#servicos">O que eu faço</a>
+        <a href="/portfolio/#equipamentos">Equipamentos</a>
+        <a href="/portfolio/#sobre-mim">Quem sou eu</a>
+        <a href="/portfolio/#frx">FRX</a>
+        <a href="/portfolio/#avaliacoes">Avaliações</a>
+        <a href="/portfolio/#parceiros">Parceiros</a>
+        <a href="/portfolio/#offer">Contato</a>
+      </nav>
+    </details>
+  </div>
 </header>
 <main class="vitrine" id="vitrine" aria-labelledby="vitrine-titulo">
   <header class="vitrine-intro">
